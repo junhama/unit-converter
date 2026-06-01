@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Unit Converter — 単位変換ツール</title>
+  <meta name="description" content="シンプルで軽量な単位変換ツール。長さ・重さ・温度をリアルタイム変換。プライバシーファーストのPWA。">
+  <meta name="theme-color" content="#0891b2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Unit Converter">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230891b2'/%3E%3Ctext x='50' y='68' font-size='50' text-anchor='middle' fill='white'%3E📏%3C/text%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Skip link for accessibility -->
+  <a href="#main" class="skip-link">メインコンテンツへ</a>
+
+  <header>
+    <h1>📏 Unit Converter</h1>
+    <div class="header-actions">
+      <button id="clearBtn" class="icon-btn" aria-label="クリア" title="リセット">↺</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- カテゴリー選択 -->
+    <section class="card" aria-label="カテゴリー選択">
+      <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="変換カテゴリー">
+        <button class="cat-btn active" data-category="length" role="tab" aria-selected="true">📏 長さ</button>
+        <button class="cat-btn" data-category="weight" role="tab" aria-selected="false">⚖️ 重さ</button>
+        <button class="cat-btn" data-category="temperature" role="tab" aria-selected="false">🌡️ 温度</button>
+      </div>
+    </section>
+
+    <!-- 変換入力 -->
+    <section class="card" aria-label="単位変換">
+      <div class="converter-row">
+        <div class="input-group">
+          <label for="inputValue" class="sr-only">変換する値を入力</label>
+          <input type="number" id="inputValue" placeholder="値を入力" step="any" autofocus inputmode="decimal">
+        </div>
+        <div class="input-group">
+          <label for="inputUnit" class="sr-only">変換元の単位</label>
+          <select id="inputUnit"></select>
+        </div>
+      </div>
+      <div class="swap-btn-wrapper">
+        <button id="swapBtn" class="swap-btn" title="入力を入れ替える" aria-label="単位を入れ替える">⇄</button>
+      </div>
+      <div class="converter-row result-row">
+        <output id="outputValue" class="result-output" aria-live="polite">—</output>
+        <div class="input-group">
+          <label for="outputUnit" class="sr-only">変換後の単位</label>
+          <select id="outputUnit"></select>
+        </div>
+      </div>
+
+      <!-- よく使う変換 クイック選択 -->
+      <div id="favoritesSection">
+        <h3 id="favHeading">⭐ よく使う変換</h3>
+        <div id="favButtons" class="fav-buttons" role="group" aria-labelledby="favHeading"></div>
+        <button id="addFavBtn" class="secondary-btn">＋ 現在の変換をお気に入りに追加</button>
+      </div>
+    </section>
+
+    <!-- クイック参照テーブル -->
+    <section class="card" id="quickRefSection" aria-label="クイック参照">
+      <h2>📊 クイック参照</h2>
+      <div id="quickRefTable"></div>
+    </section>
+
+    <!-- 投げ銭エリア -->
+    <section class="card donate-card" aria-label="サポート">
+      <h3>☕ サポートする</h3>
+      <p class="donate-text">このアプリが役に立ったら、コーヒー1杯分のサポートをお願いします</p>
+      <div class="donate-buttons">
+        <a href="https://ko-fi.com/" target="_blank" rel="noopener noreferrer" class="donate-btn ko-fi" aria-label="Ko-fiでサポート">
+          ☕ Buy me a coffee
+        </a>
+        <a href="https://www.buymeacoffee.com/" target="_blank" rel="noopener noreferrer" class="donate-btn bmc" aria-label="Buy Me a Coffeeでサポート">
+          🍺 Buy Me a Coffee
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer role="contentinfo">
+    <p class="footer-note">データはすべてお使いのデバイスに保存されます。サーバーには一切送信されません。</p>
+    <p class="footer-copy">© Unit Converter — Simple &amp; Private</p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
